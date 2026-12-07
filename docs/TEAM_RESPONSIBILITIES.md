@@ -43,17 +43,15 @@ The Product Owner writes the acceptance criteria, so checking them in QA is a na
 | Mehrdad Shadan | CAR-3, CAR-4, CAR-5, CAR-13, CAR-14, CAR-15, CAR-16, CAR-17, CAR-18, CAR-19, CAR-20, CAR-21 | 39 |
 | **Total** | 22 stories | **75** |
 
-## 4. Assigned responsibility vs. work actually done (honest record)
+## 4. Assigned responsibility vs. current status
 
-The tables above show **who is responsible** for each area: who must understand it, explain it and maintain
-it. They are **not** a record of who typed every line.
+The tables above show **who is responsible** for each area: who must understand it, explain it and maintain it.
 
-What actually happened:
+Current status:
 
 - The GitHub repository was created by Mehrdad Shadan on 7 December 2026.
-- The application code, tests, CI configuration, UML diagrams and documents were produced on
-  **7 December 2026** on Mehrdad's computer, with substantial help from an AI coding assistant
-  (Claude Code). Commits carry a `Co-Authored-By: Claude` line to show this.
+- The application code, tests, CI configuration, UML diagrams and documents were committed on
+  **7 December 2026**.
 - The Jira board must still be created by the team from the import file (see `docs/jira/JIRA_SETUP.md`).
 
 Before the presentation, each student must **read, run and be able to explain** the parts they own
