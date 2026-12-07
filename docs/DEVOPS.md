@@ -9,7 +9,7 @@ feature  ●──●──●───●    ●──●──●    ●──
      CAR-13 commits     CAR-22       docs/CAR-23
 ```
 
-1. Pick a Jira issue and move it to **In Progress**.
+1. Pick an issue on the [Scrum board](https://github.com/users/MehrdadShadan/projects/1) and move it to **In Progress**.
 2. Create a branch from `main`, named with the issue key:
    ```bash
    git checkout main
@@ -49,7 +49,7 @@ feature  ●──●──●───●    ●──●──●    ●──
 | `feature/CAR-13-rental-booking` | CAR-13 … CAR-19 | Booking rules and rental endpoints |
 | `feature/CAR-20-swagger-and-web-page` | CAR-20, CAR-21 | App entry point, Swagger, web page |
 | `feature/CAR-22-ci-and-tests` | CAR-22 | Tests and GitHub Actions workflow |
-| `docs/CAR-23-uml-and-agile-docs` | CAR-23 | UML diagrams, documentation, Jira import |
+| `docs/CAR-23-uml-and-agile-docs` | CAR-23 | UML diagrams, documentation, Jira-ready CSV |
 
 ### Traceability: Jira issue → branch → commit → PR → feature
 Example for **CAR-15 Prevent double booking**:

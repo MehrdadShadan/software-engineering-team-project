@@ -24,7 +24,7 @@ Check that http://localhost:8000/docs opens.
 > `alembic upgrade head` and `python -m app.seed` again. This also shows the lecturer that the migrations work.
 
 ### 1.2 Open these tabs (in this order)
-1. **Jira** - the CAR board (Board view) and the Backlog view
+1. **GitHub Project board** - https://github.com/users/MehrdadShadan/projects/1 (Board view) and the Issues list
 2. **GitHub** - the repository home page (README with the CI badge)
 3. **GitHub** - the Actions tab (latest green run on `main`)
 4. **GitHub** - Pull requests → Closed
@@ -58,8 +58,10 @@ The script is a guide - say it in your own words. Each of you explains **your ow
 > repository. Ali was Product Owner and QA/DevOps lead, and owned the database, the car catalogue,
 > testing and CI."
 
-### Part 2 - Jira and Agile (Ali as Product Owner, ~3 min)
-**Show:** Jira backlog → one story in detail → board columns → sprint.
+### Part 2 - Scrum board and Agile (Ali as Product Owner, ~3 min)
+**Show:** GitHub Project board → columns → open one issue (CAR-15) → Story Points / Priority / Sprint fields → milestone Sprint 1.
+> "The course suggests Jira, but Jira asked us for a bank card, which we don't have. So we used GitHub
+> Projects. It has the same Scrum features and it links every story to our code."
 > "Our Product Backlog has 32 user stories. Each story uses the 'As a…, I want…, so that…' format and has
 > BDD acceptance criteria. For example CAR-15, *Prevent double booking*: Given car A is booked from day 1
 > to 5, when someone books it from day 3 to 7, then the system rejects it with 409.
@@ -69,7 +71,7 @@ The script is a guide - say it in your own words. Each of you explains **your ow
 > it has tests."
 
 **Then show** `docs/SPRINT_1_REPORT.md` (progress, review, retro) and say honestly:
-> "We don't have a real daily burndown for Sprint 1, because we created the Jira board late. Our
+> "We don't have a real daily burndown for Sprint 1, because we created the board late. Our
 > report says this openly, and our retrospective action is to use the board daily from Sprint 2."
 
 ### Part 3 - Roles (Mehrdad as Scrum Master, ~30 s)
@@ -152,7 +154,7 @@ The script is a guide - say it in your own words. Each of you explains **your ow
 
 ### Part 7 - Closing (Ali, ~30 s)
 > "To sum up: we have a working REST API connected to a relational database, authentication with JWT,
-> 53 automated tests, a CI pipeline, UML documentation and a Jira backlog. Next sprint we plan to add
+> 53 automated tests, a CI pipeline, UML documentation and a Scrum backlog on GitHub Projects. Next sprint we plan to add
 > changing booking dates, email confirmations and deployment with PostgreSQL. Thank you, we're happy to
 > answer questions."
 
@@ -178,14 +180,14 @@ The script is a guide - say it in your own words. Each of you explains **your ow
 | What does the CI do? | GitHub Actions on every push: install, Ruff lint and format check, Alembic migration, pytest. |
 | What is your Definition of Done? | Merged by PR, CI green, acceptance criteria met, tests written, migration if the DB changed, visible in Swagger, Jira issue in Done. |
 | How did you estimate? | Fibonacci story points, relative to a small reference story (CAR-5 = 1 point). Booking is the most complex (8). |
-| Why is the Jira history / burndown so short? | Honest answer: we created the board late, so there is no daily history for Sprint 1. Our report says so, and our retrospective action is to use the board daily from Sprint 2. |
+| Why is the board history / burndown so short? / Why not Jira? | Honest answer: we created the board late, so there is no daily history for Sprint 1. Our report says so, and our retrospective action is to use the board daily from Sprint 2. |
 | Is this microservices? | No. It is one application with layers (routers, schemas, business rules, models). That's appropriate for a small system and a small team. |
 | What would you do next? | Change booking dates, payment, email confirmation, PostgreSQL and deployment (backlog CAR-24 … CAR-32). |
 
 ## 4. Checklist 10 minutes before
 - [ ] Server running, `/docs` opens, logged-in state cleared in Swagger
 - [ ] Database seeded (8 cars, 2 demo users)
-- [ ] Jira board open, Sprint 1 visible
+- [ ] GitHub Project board open, Sprint 1 visible
 - [ ] GitHub Actions: latest run on `main` is green
 - [ ] Terminal open in the project folder with venv activated
 - [ ] Laptop charger, HDMI adapter

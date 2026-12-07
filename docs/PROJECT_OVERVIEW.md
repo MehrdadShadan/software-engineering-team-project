@@ -81,7 +81,7 @@ dates, blocking users, PostgreSQL and cloud deployment.
 | Testing | Pytest + FastAPI TestClient | Simple syntax, the standard in Python. |
 | Linting | Ruff | One fast tool for code style and common bugs. |
 | CI | GitHub Actions | Built into GitHub, free for public repositories. |
-| Agile tool | Jira (Scrum board) | Required by the course. |
+| Agile tool | GitHub Projects (Scrum board) + GitHub Issues | The course suggests Jira, but Jira required a bank card. GitHub Projects is free, has the same workflow features and links stories to code. |
 | Diagrams | PlantUML | Diagrams are text files, so they are versioned in Git like code. |
 
 ## 6. Where to find what
@@ -98,4 +98,5 @@ dates, blocking users, PostgreSQL and cloud deployment.
 | Git workflow and CI/CD | [DEVOPS.md](DEVOPS.md) |
 | Sprint 1 report | [SPRINT_1_REPORT.md](SPRINT_1_REPORT.md) |
 | Presentation guide | [MIDTERM_DEMO_GUIDE.md](MIDTERM_DEMO_GUIDE.md) |
-| Jira import | [jira/JIRA_SETUP.md](jira/JIRA_SETUP.md) |
+| Scrum board | https://github.com/users/MehrdadShadan/projects/1 |
+| Jira-ready export | [jira/JIRA_SETUP.md](jira/JIRA_SETUP.md) |

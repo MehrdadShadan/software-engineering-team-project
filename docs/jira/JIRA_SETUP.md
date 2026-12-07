@@ -1,5 +1,7 @@
 # Jira Setup Guide
 
+> **Note:** we currently use **GitHub Projects** as our Scrum board (https://github.com/users/MehrdadShadan/projects/1), because creating a Jira site required a bank card. This file and the CSV stay here so the backlog can be moved to Jira later if needed.
+
 The Jira board has **not** been created yet: we had no access to your Jira account. This guide takes
 about 15-20 minutes. The import file is [`jira_backlog_import.csv`](jira_backlog_import.csv): 32 user
 stories with descriptions, BDD acceptance criteria, priorities, story points, sprint names and labels.

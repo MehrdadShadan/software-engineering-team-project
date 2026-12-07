@@ -1,12 +1,17 @@
 # Agile Methodology and Sprint 0
 
-We use **Scrum**, adapted to a two-person team. Jira is our Scrum tool; GitHub holds the code.
+We use **Scrum**, adapted to a two-person team. Our Scrum tool is **GitHub Projects**: the
+[Car Rental System Scrum Board](https://github.com/users/MehrdadShadan/projects/1), with every user story as a GitHub Issue. The course
+suggests Jira, but creating a Jira site required a bank card, which we don't have. GitHub Projects supports
+the same Scrum workflow (board columns, story points, priorities, sprints) and links stories directly to our
+branches and Pull Requests. A Jira-ready CSV export of the backlog is kept in `docs/jira/` in case we
+move to Jira later.
 
 ## 1. How we work
 
 | Scrum element | How we do it in our team |
 |---|---|
-| Product Backlog | 32 user stories in Jira (project key `CAR`), ordered by priority. See [PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md). |
+| Product Backlog | 32 user stories as [GitHub Issues](https://github.com/MehrdadShadan/software-engineering-team-project/issues) (key `CAR`), ordered by priority. See [PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md). |
 | User stories | Format "As a ..., I want ..., so that ...", with BDD acceptance criteria (Given / When / Then). |
 | Estimation | Fibonacci story points: 1, 2, 3, 5, 8, 13. We estimate together; if our numbers differ, we discuss and re-vote. |
 | Sprint | Sprint 0 = preparation; Sprint 1 = first working version (MVP). |
@@ -16,7 +21,7 @@ We use **Scrum**, adapted to a two-person team. Jira is our Scrum tool; GitHub h
 | Sprint Retrospective | What went well, what didn't, what we will change. See [SPRINT_1_REPORT.md](SPRINT_1_REPORT.md). |
 | Roles | Scrum Master, Product Owner, QA/DevOps Lead - see [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md). |
 
-## 2. Jira board workflow
+## 2. Board workflow (GitHub Projects)
 
 ```
 To Do  →  In Progress  →  Code Review / PR  →  QA / Testing  →  Done
@@ -30,7 +35,17 @@ To Do  →  In Progress  →  Code Review / PR  →  QA / Testing  →  Done
 | **QA / Testing** | PR approved; tests and acceptance criteria are being checked. | Reviewer | CI pipeline is green; reviewer approved the PR. |
 | **Done** | Meets the Definition of Done; PR merged into `main`. | QA / DevOps Lead | All points of the Definition of Done are met. |
 
-Instructions for creating this board are in [jira/JIRA_SETUP.md](jira/JIRA_SETUP.md).
+Board: https://github.com/users/MehrdadShadan/projects/1
+
+| Board element | How it is set up |
+|---|---|
+| Columns | The project's **Status** field: To Do, In Progress, Code Review / PR, QA / Testing, Done |
+| User story | A GitHub Issue titled `CAR-<n> <title>`, with BDD acceptance criteria in the description |
+| Story points | Number field **Story Points** (Fibonacci) |
+| Priority | Field **Priority** (Highest, High, Medium, Low) and a `priority:` label |
+| Sprint | Field **Sprint** and a GitHub **milestone** (Sprint 0, Sprint 1, Product Backlog) |
+| Owner | Assignee and an `owner-ali` / `owner-mehrdad` label |
+| Traceability | Each issue says `Implemented in: #<PR>`; the PR shows the branch and commits |
 
 ## 3. Definition of Done (DoD)
 
@@ -68,7 +83,7 @@ A web-based car rental system for a small rental company. Full description, obje
 
 ## 7. Technology selection
 Python 3.12, FastAPI, SQLAlchemy, Alembic, SQLite, Pydantic, JWT + bcrypt, Pytest, Ruff, GitHub Actions,
-Jira, PlantUML. Reasons for each choice: [PROJECT_OVERVIEW.md § 5](PROJECT_OVERVIEW.md#5-technology-selection).
+GitHub Projects, PlantUML. Reasons for each choice: [PROJECT_OVERVIEW.md § 5](PROJECT_OVERVIEW.md#5-technology-selection).
 
 **Why SQLite and not PostgreSQL?** SQLite is a full relational database (tables, primary and foreign keys,
 constraints, SQL), but it is a single file and needs no server. That makes the setup and the live demo
@@ -89,7 +104,7 @@ See [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md).
 app/            FastAPI application (models, schemas, routers, business rules)
 alembic/        database migrations
 tests/          automated tests (pytest)
-docs/           documentation, UML diagrams, Jira import file
+docs/           documentation, UML diagrams, Jira-ready CSV export
 .github/        CI pipeline (GitHub Actions)
 ```
 
@@ -122,4 +137,4 @@ We planned the following diagrams (all stored as PlantUML in `docs/diagrams/src/
 | GitHub repository and structure (CAR-1) | Done |
 | Product Backlog with estimates | Done - 32 stories |
 | Definition of Done | Done - this document |
-| Jira board | Import file and instructions ready; the board must be created by the team in Jira (see JIRA_SETUP.md) |
+| Scrum board | Done - GitHub Projects board with the 5-column workflow (https://github.com/users/MehrdadShadan/projects/1) |
