@@ -78,6 +78,90 @@ ruff format --check .   # formatting
 
 Full table with status codes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#3-rest-api)
 
+## API usage examples
+
+Start the server with `uvicorn app.main:app --reload`, then use the examples below with `curl`. Replace the example dates and IDs with values that are valid for your local database.
+
+### Register a customer
+
+```bash
+curl -X POST http://localhost:8000/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"new.customer@example.com","full_name":"New Customer","password":"Customer123!"}'
+```
+
+### Log in and save the access token
+
+The login endpoint uses OAuth2 form fields. The `username` field contains the email address.
+
+```bash
+curl -X POST http://localhost:8000/auth/login \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=customer@carrental.com&password=Customer123!"
+
+# Save a returned token for requests below (replace the value with the real token).
+TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+
+### Get the current user
+
+```bash
+curl http://localhost:8000/auth/me \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+### Search active cars
+
+```bash
+# Filter the fleet by category, transmission, maximum daily price and minimum seats.
+curl "http://localhost:8000/cars?category=compact&transmission=automatic&max_price=200&min_seats=4"
+
+# Find cars available for a date range.
+curl "http://localhost:8000/cars/available?start_date=2026-12-20&end_date=2026-12-25"
+```
+
+The `/cars/available` range uses `start_date` as the pick-up date and `end_date` as the return date. The end date must be after the start date.
+
+### Create a rental
+
+This endpoint requires authentication. The server calculates `total_price` and rejects unavailable or conflicting dates.
+
+```bash
+curl -X POST http://localhost:8000/rentals \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"car_id":1,"start_date":"2026-12-20","end_date":"2026-12-25"}'
+```
+
+### View, cancel or complete a rental
+
+```bash
+# List rentals belonging to the logged-in customer.
+curl http://localhost:8000/rentals/me \
+  -H "Authorization: Bearer $TOKEN"
+
+# Cancel rental 1 (owner or admin).
+curl -X PATCH http://localhost:8000/rentals/1/cancel \
+  -H "Authorization: Bearer $TOKEN"
+
+# Complete rental 1 (admin only).
+curl -X PATCH http://localhost:8000/rentals/1/complete \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+### Add a car (admin only)
+
+Log in with `admin@carrental.com` / `Admin123!` to obtain an admin token, then:
+
+```bash
+curl -X POST http://localhost:8000/cars \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"brand":"Toyota","model":"Corolla","year":2024,"license_plate":"EL 12345","category":"compact","transmission":"automatic","seats":5,"daily_price":150.00,"is_active":true}'
+```
+
+The interactive Swagger UI at http://localhost:8000/docs provides the same endpoints with request and response schemas.
+
 ## Project structure
 
 ```
