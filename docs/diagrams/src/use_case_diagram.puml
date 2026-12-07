@@ -1,0 +1,69 @@
+@startuml use_case_diagram
+title Car Rental System - Use Case Diagram
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #3B5B8C
+}
+
+actor "Visitor" as Visitor
+actor "Customer" as Customer
+actor "Administrator" as Admin
+
+rectangle "Car Rental System" {
+  together {
+    usecase "Register account" as UC1
+    usecase "Log in" as UC2
+    usecase "Browse cars" as UC3
+    usecase "Search available cars\nfor dates" as UC4
+  }
+  usecase "Filter cars\n(category, price,\ngearbox, seats)" as UC3a
+  usecase "View car details" as UC3b
+  usecase "Check car availability" as UC5a
+
+  usecase "Book a car" as UC5
+  usecase "Calculate total price" as UC5b
+  usecase "View my rentals" as UC6
+  usecase "Cancel booking" as UC7
+  usecase "Authenticate with token" as UCAuth
+
+  usecase "Manage cars\n(add, edit, deactivate, delete)" as UC8
+  usecase "View all rentals" as UC9
+  usecase "Complete rental\n(car returned)" as UC10
+}
+
+' Generalisation: Customer and Administrator can do everything a Visitor can
+Visitor <|-- Customer
+Visitor <|-- Admin
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+
+Customer --> UC5
+Customer --> UC6
+
+UC8 <-- Admin
+UC9 <-- Admin
+UC10 <-- Admin
+
+' <<include>>: behaviour that is ALWAYS part of the base use case
+UC4 ..> UC5a : <<include>>
+UC5 ..> UC5a : <<include>>
+UC5 ..> UC5b : <<include>>
+UC5 ..> UCAuth : <<include>>
+UC6 ..> UCAuth : <<include>>
+UCAuth <.. UC8 : <<include>>
+UCAuth <.. UC9 : <<include>>
+UCAuth <.. UC10 : <<include>>
+
+' <<extend>>: optional behaviour that MAY be added to a base use case
+UC3 <.. UC3a : <<extend>>
+UC3 <.. UC3b : <<extend>>
+UC6 <.. UC7 : <<extend>>
+UC9 <.. UC7 : <<extend>>
+@enduml

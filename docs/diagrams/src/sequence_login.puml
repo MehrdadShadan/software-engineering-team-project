@@ -1,0 +1,30 @@
+@startuml sequence_login
+title Sequence Diagram - Log in (POST /auth/login)
+skinparam shadowing false
+autonumber
+
+actor User
+participant "Web page /\nSwagger UI" as Client
+participant "FastAPI\nauth router" as API
+participant "security.py" as Security
+database "SQLite DB" as DB
+
+User -> Client : enter email + password
+Client -> API : POST /auth/login\n(form: username=email, password)
+API -> DB : SELECT user WHERE email = ?
+DB --> API : user or nothing
+alt user not found
+  API --> Client : 401 "Incorrect email or password"
+else user found
+  API -> Security : verify_password(password, hashed_password)
+  Security --> API : true / false
+  alt wrong password
+    API --> Client : 401 "Incorrect email or password"
+  else correct password
+    API -> Security : create_access_token(user.id)
+    Security --> API : signed JWT (expires in 60 min)
+    API --> Client : 200 {access_token, token_type: "bearer"}
+    Client -> Client : store token, send it in\n"Authorization: Bearer ..." header
+  end
+end
+@enduml

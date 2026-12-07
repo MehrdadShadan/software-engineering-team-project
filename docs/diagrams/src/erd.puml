@@ -1,0 +1,57 @@
+@startuml erd
+title Car Rental System - Entity Relationship Diagram (SQLite)
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F4F7FB
+  BorderColor #3B5B8C
+}
+
+entity "users" as users {
+  * id : INTEGER <<PK>>
+  --
+  * email : VARCHAR(255) <<UNIQUE>>
+  * full_name : VARCHAR(100)
+  * hashed_password : VARCHAR(255)
+  * role : VARCHAR(20)  {customer | admin}
+  * created_at : DATETIME  (default now)
+}
+
+entity "cars" as cars {
+  * id : INTEGER <<PK>>
+  --
+  * brand : VARCHAR(50)
+  * model : VARCHAR(50)
+  * year : INTEGER
+  * license_plate : VARCHAR(20) <<UNIQUE>>
+  * category : VARCHAR(20)  {economy | compact | suv | van | luxury}
+  * transmission : VARCHAR(20)  {manual | automatic}
+  * seats : INTEGER  (1..9)
+  * daily_price : NUMERIC(10,2)  (> 0)
+  * is_active : BOOLEAN
+}
+
+entity "rentals" as rentals {
+  * id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>> -> users.id
+  * car_id : INTEGER <<FK>> -> cars.id
+  * start_date : DATE
+  * end_date : DATE  (> start_date)
+  * total_price : NUMERIC(10,2)  (>= 0)
+  * status : VARCHAR(20)  {booked | completed | cancelled}
+  * created_at : DATETIME  (default now)
+}
+
+' One user has zero or many rentals; every rental belongs to exactly one user
+users ||--o{ rentals : "makes"
+' One car appears in zero or many rentals; every rental is for exactly one car
+cars ||--o{ rentals : "is rented in"
+
+legend right
+  * = NOT NULL
+  PK = primary key, FK = foreign key
+  ||--o{ = one to zero-or-many
+endlegend
+@enduml
