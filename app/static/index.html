@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Rental</title>
+<!--
+  Simple client for the Car Rental REST API. Plain HTML + JavaScript, no framework.
+  Every action below is a fetch() call to the same endpoints you see in Swagger (/docs).
+-->
+<style>
+  :root { --ink:#1d2433; --muted:#5d6678; --line:#d9dee7; --bg:#f5f6f8; --accent:#1f5fbf; --ok:#1e7a46; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:16px; }
+  header h1 { font-size:20px; margin:0; flex:1; }
+  header a { color:var(--accent); font-size:14px; }
+  main { max-width:1000px; margin:24px auto; padding:0 16px; display:grid; gap:20px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 20px; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  label { font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  input, select { font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:6px; }
+  button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .msg { font-size:14px; min-height:20px; margin-top:10px; }
+  .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  .tag { font-size:12px; padding:2px 8px; border-radius:10px; background:#eef1f6; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Car Rental</h1>
+  <span id="whoami"></span>
+  <button id="logoutBtn" class="secondary hidden">Log out</button>
+  <a href="/docs">API docs (Swagger)</a>
+</header>
+
+<main>
+  <!-- Login / register -->
+  <section id="authSection">
+    <h2>Log in or create an account</h2>
+    <div class="row">
+      <label>Email <input id="email" type="email" value="customer@carrental.com"></label>
+      <label>Password <input id="password" type="password" value="Customer123!"></label>
+      <button id="loginBtn">Log in</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label>Full name (for registration) <input id="fullName" placeholder="Jan Kowalski"></label>
+      <button id="registerBtn" class="secondary">Register</button>
+    </div>
+    <div id="authMsg" class="msg"></div>
+  </section>
+
+  <!-- Search available cars -->
+  <section>
+    <h2>Find an available car</h2>
+    <div class="row">
+      <label>Pick-up date <input id="startDate" type="date"></label>
+      <label>Return date <input id="endDate" type="date"></label>
+      <label>Category
+        <select id="category">
+          <option value="">Any</option><option>economy</option><option>compact</option>
+          <option>suv</option><option>van</option><option>luxury</option>
+        </select>
+      </label>
+      <button id="searchBtn">Search</button>
+    </div>
+    <table style="margin-top:14px">
+      <thead><tr><th>Car</th><th>Category</th><th>Gearbox</th><th>Seats</th><th>Price / day</th><th></th></tr></thead>
+      <tbody id="carsBody"></tbody>
+    </table>
+    <div id="carsMsg" class="msg"></div>
+  </section>
+
+  <!-- My rentals (customer) or all rentals (admin) -->
+  <section id="rentalsSection" class="hidden">
+    <h2 id="rentalsTitle">My rentals</h2>
+    <table>
+      <thead><tr><th>#</th><th>Car</th><th>From</th><th>To</th><th>Total</th><th>Status</th><th></th></tr></thead>
+      <tbody id="rentalsBody"></tbody>
+    </table>
+    <div id="rentalsMsg" class="msg"></div>
+  </section>
+</main>
+
+<script>
+let token = localStorage.getItem("token");
+let currentUser = null;
+const $ = (id) => document.getElementById(id);
+
+function showMessage(id, text, ok) {
+  $(id).textContent = text;
+  $(id).className = "msg " + (ok ? "ok" : "bad");
+}
+
+// Helper around fetch(): adds the JWT token and turns API errors into readable messages.
+async function api(path, options = {}) {
+  options.headers = options.headers || {};
+  if (token) options.headers["Authorization"] = "Bearer " + token;
+  const response = await fetch(path, options);
+  if (response.status === 204) return null;
+  const data = await response.json();
+  if (!response.ok) {
+    const detail = Array.isArray(data.detail) ? data.detail.map(d => d.msg).join("; ") : data.detail;
+    throw new Error(detail || "Request failed");
+  }
+  return data;
+}
+
+async function login() {
+  try {
+    const form = new URLSearchParams({ username: $("email").value, password: $("password").value });
+    const data = await api("/auth/login", { method: "POST", body: form });
+    token = data.access_token;
+    localStorage.setItem("token", token);
+    showMessage("authMsg", "", true);
+    await loadUser();
+  } catch (err) { showMessage("authMsg", err.message, false); }
+}
+
+async function register() {
+  try {
+    await api("/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: $("email").value, password: $("password").value, full_name: $("fullName").value }),
+    });
+    showMessage("authMsg", "Account created - logging you in...", true);
+    await login();
+  } catch (err) { showMessage("authMsg", err.message, false); }
+}
+
+function logout() {
+  token = null; currentUser = null;
+  localStorage.removeItem("token");
+  updateLayout();
+}
+
+async function loadUser() {
+  if (!token) return updateLayout();
+  try { currentUser = await api("/auth/me"); }
+  catch { logout(); return; }
+  updateLayout();
+  loadRentals();
+}
+
+function updateLayout() {
+  const loggedIn = !!currentUser;
+  $("authSection").classList.toggle("hidden", loggedIn);
+  $("rentalsSection").classList.toggle("hidden", !loggedIn);
+  $("logoutBtn").classList.toggle("hidden", !loggedIn);
+  $("whoami").textContent = loggedIn ? `${currentUser.full_name} (${currentUser.role})` : "";
+  $("rentalsTitle").textContent = currentUser && currentUser.role === "admin" ? "All rentals (admin)" : "My rentals";
+}
+
+async function searchCars() {
+  const params = new URLSearchParams({ start_date: $("startDate").value, end_date: $("endDate").value });
+  if ($("category").value) params.append("category", $("category").value);
+  try {
+    const cars = await api("/cars/available?" + params);
+    $("carsBody").innerHTML = "";
+    cars.forEach(car => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${car.brand} ${car.model} (${car.year})</td><td>${car.category}</td>
+        <td>${car.transmission}</td><td>${car.seats}</td><td>${car.daily_price} PLN</td><td></td>`;
+      const button = document.createElement("button");
+      button.textContent = "Book";
+      button.onclick = () => bookCar(car.id);
+      tr.lastElementChild.appendChild(button);
+      $("carsBody").appendChild(tr);
+    });
+    showMessage("carsMsg", cars.length ? `${cars.length} car(s) available` : "No cars available for these dates", cars.length > 0);
+  } catch (err) { showMessage("carsMsg", err.message, false); }
+}
+
+async function bookCar(carId) {
+  if (!currentUser) return showMessage("carsMsg", "Please log in first", false);
+  try {
+    const rental = await api("/rentals", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ car_id: carId, start_date: $("startDate").value, end_date: $("endDate").value }),
+    });
+    showMessage("carsMsg", `Booked! Rental #${rental.id}, total ${rental.total_price} PLN`, true);
+    searchCars();
+    loadRentals();
+  } catch (err) { showMessage("carsMsg", err.message, false); }
+}
+
+async function loadRentals() {
+  const isAdmin = currentUser.role === "admin";
+  try {
+    const rentals = await api(isAdmin ? "/rentals" : "/rentals/me");
+    $("rentalsBody").innerHTML = "";
+    rentals.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${r.id}</td><td>${r.car.brand} ${r.car.model}</td><td>${r.start_date}</td>
+        <td>${r.end_date}</td><td>${r.total_price} PLN</td><td><span class="tag">${r.status}</span></td><td></td>`;
+      if (r.status === "booked") {
+        const cancel = document.createElement("button");
+        cancel.className = "secondary"; cancel.textContent = "Cancel";
+        cancel.onclick = () => changeRental(r.id, "cancel");
+        tr.lastElementChild.appendChild(cancel);
+        if (isAdmin) {
+          const complete = document.createElement("button");
+          complete.textContent = "Mark returned"; complete.style.marginLeft = "6px";
+          complete.onclick = () => changeRental(r.id, "complete");
+          tr.lastElementChild.appendChild(complete);
+        }
+      }
+      $("rentalsBody").appendChild(tr);
+    });
+    showMessage("rentalsMsg", rentals.length ? "" : "No rentals yet", true);
+  } catch (err) { showMessage("rentalsMsg", err.message, false); }
+}
+
+async function changeRental(id, action) {
+  try {
+    await api(`/rentals/${id}/${action}`, { method: "PATCH" });
+    loadRentals();
+    searchCars();
+  } catch (err) { showMessage("rentalsMsg", err.message, false); }
+}
+
+// Default dates: tomorrow -> in 4 days
+const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+$("startDate").value = day(1);
+$("endDate").value = day(4);
+
+$("loginBtn").onclick = login;
+$("registerBtn").onclick = register;
+$("logoutBtn").onclick = logout;
+$("searchBtn").onclick = searchCars;
+loadUser();
+searchCars();
+</script>
+</body>
+</html>
