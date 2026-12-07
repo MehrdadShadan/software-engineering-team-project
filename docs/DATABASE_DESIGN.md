@@ -87,7 +87,7 @@ their constraints and indexes.
 |---|---|
 | Admin | `admin@carrental.com` / `Admin123!` |
 | Customer | `customer@carrental.com` / `Customer123!` |
-| Cars | 8 cars: Toyota Yaris, Skoda Fabia, VW Golf, Toyota Corolla, Kia Sportage, Dacia Duster, Ford Transit Custom, BMW 5 Series (110-450 PLN/day) |
+| Cars | 12 cars across economy, compact, SUV, van and luxury categories (110-450 PLN/day) |
 
 These passwords are for local demos only.
 

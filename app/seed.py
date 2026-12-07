@@ -34,6 +34,10 @@ DEMO_CARS = [
     ("Dacia", "Duster", 2021, "EL 10006", "suv", "manual", 5, "190.00"),
     ("Ford", "Transit Custom", 2022, "EL 10007", "van", "manual", 9, "300.00"),
     ("BMW", "5 Series", 2024, "EL 10008", "luxury", "automatic", 5, "450.00"),
+    ("Hyundai", "i10", 2024, "EL 10009", "economy", "automatic", 4, "130.00"),
+    ("Mercedes-Benz", "C-Class", 2023, "EL 10010", "luxury", "automatic", 5, "420.00"),
+    ("Renault", "Trafic", 2022, "EL 10011", "van", "manual", 9, "320.00"),
+    ("Volvo", "XC60", 2024, "EL 10012", "suv", "automatic", 5, "390.00"),
 ]
 
 
