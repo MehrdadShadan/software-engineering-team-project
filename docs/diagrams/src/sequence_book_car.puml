@@ -1,0 +1,51 @@
+@startuml sequence_book_car
+title Sequence Diagram - Book a car (POST /rentals)
+skinparam shadowing false
+autonumber
+
+actor Customer
+participant "Web page /\nSwagger UI" as Client
+participant "FastAPI\nrentals router" as API
+participant "security.py\nget_current_user" as Security
+participant "rental_rules.py" as Rules
+database "SQLite DB" as DB
+
+Customer -> Client : choose car and dates, click "Book"
+Client -> API : POST /rentals\nAuthorization: Bearer <JWT>\n{car_id, start_date, end_date}
+API -> Security : validate token
+Security -> DB : SELECT user by id
+DB --> Security : user
+Security --> API : current user
+
+alt token missing or invalid
+  API --> Client : 401 Unauthorized
+end
+
+API -> API : validate dates\n(start not in past, end > start)
+alt invalid dates
+  API --> Client : 422 Unprocessable Entity
+end
+
+API -> DB : SELECT car by id
+DB --> API : car
+alt car not found
+  API --> Client : 404 Not Found
+else car inactive
+  API --> Client : 409 Conflict
+end
+
+API -> Rules : is_car_available(car, start, end)
+Rules -> DB : SELECT overlapping rentals\nWHERE status = 'booked'
+DB --> Rules : rows
+Rules --> API : true / false
+alt already booked
+  API --> Client : 409 Conflict "Car is already booked"
+end
+
+API -> Rules : calculate_total_price(daily_price, start, end)
+Rules --> API : total price
+API -> DB : INSERT rental (status = 'booked')
+DB --> API : new rental
+API --> Client : 201 Created + rental JSON
+Client --> Customer : "Booked! total ... PLN"
+@enduml
