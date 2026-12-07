@@ -1,0 +1,94 @@
+@startuml domain_class_diagram
+title Car Rental System - Domain Class Diagram (initial)
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F4F7FB
+  BorderColor #3B5B8C
+}
+
+abstract class User {
+  - id : int
+  - email : String
+  - fullName : String
+  - hashedPassword : String
+  - createdAt : DateTime
+  + verifyPassword(password : String) : bool
+}
+
+class Customer {
+  + bookCar(car : Car, start : Date, end : Date) : Rental
+  + cancelRental(rental : Rental) : void
+  + viewMyRentals() : List<Rental>
+}
+
+class Administrator {
+  + addCar(car : Car) : void
+  + updateCar(car : Car) : void
+  + deactivateCar(car : Car) : void
+  + completeRental(rental : Rental) : void
+  + viewAllRentals() : List<Rental>
+}
+
+class Car {
+  - id : int
+  - brand : String
+  - model : String
+  - year : int
+  - licensePlate : String
+  - category : CarCategory
+  - transmission : Transmission
+  - seats : int
+  - dailyPrice : Decimal
+  - isActive : bool
+  + isAvailable(start : Date, end : Date) : bool
+}
+
+class Rental {
+  - id : int
+  - startDate : Date
+  - endDate : Date
+  - totalPrice : Decimal
+  - status : RentalStatus
+  - createdAt : DateTime
+  + calculateTotalPrice() : Decimal
+  + cancel() : void
+  + complete() : void
+}
+
+enum CarCategory {
+  ECONOMY
+  COMPACT
+  SUV
+  VAN
+  LUXURY
+}
+
+enum Transmission {
+  MANUAL
+  AUTOMATIC
+}
+
+enum RentalStatus {
+  BOOKED
+  COMPLETED
+  CANCELLED
+}
+
+User <|-- Customer
+User <|-- Administrator
+
+Customer "1" -- "0..*" Rental : makes >
+Rental "0..*" -- "1" Car : for >
+
+Car ..> CarCategory
+Car ..> Transmission
+Rental ..> RentalStatus
+
+note bottom of User
+  In the database both subclasses are stored in the
+  single "users" table; the "role" column says whether
+  the user is a customer or an administrator
+  (single-table inheritance).
+end note
+@enduml
