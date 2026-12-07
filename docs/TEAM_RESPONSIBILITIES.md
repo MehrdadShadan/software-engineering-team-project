@@ -9,7 +9,7 @@
 
 | Role | Person | What it means in our team |
 |---|---|---|
-| **Scrum Master** | Mehrdad Shadan | Organises planning, daily check-ins, review and retrospective; removes blockers; keeps the Jira board up to date. |
+| **Scrum Master** | Mehrdad Shadan | Organises planning, daily check-ins, review and retrospective; removes blockers; keeps the Scrum board (GitHub Projects) up to date. |
 | **Product Owner** | Ali Deniz Sen | Owns and prioritises the Product Backlog; writes acceptance criteria; accepts or rejects finished stories in the review. |
 | **QA / DevOps Lead** | Ali Deniz Sen | Owns the CI pipeline and the test strategy; checks the Definition of Done before an issue moves to Done. |
 
@@ -52,7 +52,7 @@ Current status:
 - The GitHub repository was created by Mehrdad Shadan on 7 December 2026.
 - The application code, tests, CI configuration, UML diagrams and documents were committed on
   **7 December 2026**.
-- The Jira board must still be created by the team from the import file (see `docs/jira/JIRA_SETUP.md`).
+- The Scrum board was created in GitHub Projects on 7 December 2026, with all 32 stories as issues.
 
 Before the presentation, each student must **read, run and be able to explain** the parts they own
 (see the matrix). [MIDTERM_DEMO_GUIDE.md](MIDTERM_DEMO_GUIDE.md) lists what each person presents.
