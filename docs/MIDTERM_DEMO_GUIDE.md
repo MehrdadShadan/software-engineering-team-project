@@ -186,7 +186,7 @@ The script is a guide - say it in your own words. Each of you explains **your ow
 
 ## 4. Checklist 10 minutes before
 - [ ] Server running, `/docs` opens, logged-in state cleared in Swagger
-- [ ] Database seeded (8 cars, 2 demo users)
+- [ ] Database seeded (12 cars, 2 demo users)
 - [ ] GitHub Project board open, Sprint 1 visible
 - [ ] GitHub Actions: latest run on `main` is green
 - [ ] Terminal open in the project folder with venv activated

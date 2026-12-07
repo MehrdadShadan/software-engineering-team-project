@@ -126,6 +126,6 @@ With the server running (`uvicorn app.main:app`) and seed data loaded:
 | `GET /docs` (Swagger UI) | 200 |
 | `GET /openapi.json` | 12 paths listed |
 | Log in as `customer@carrental.com` | token received |
-| `GET /cars/available` for a 3-day period | 8 cars |
+| `GET /cars/available` for a 3-day period | 12 cars |
 | `POST /rentals` for VW Golf (170 PLN/day, 3 days) | 201, total_price 510.00 |
 | Same booking again | 409 "Car is already booked for these dates" |

@@ -35,7 +35,7 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 alembic upgrade head        # create the database tables (car_rental.db)
-python -m app.seed          # demo admin, customer and 8 cars
+python -m app.seed          # demo admin, customer and 12 cars
 uvicorn app.main:app --reload
 ```
 
