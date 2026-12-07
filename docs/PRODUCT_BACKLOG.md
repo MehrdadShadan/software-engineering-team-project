@@ -2,7 +2,7 @@
 
 Project: **Car Rental System** · Jira project key: **CAR** · Estimation: Fibonacci story points (1, 2, 3, 5, 8, 13)
 
-The backlog is ordered by sprint and then by priority. The same stories are available as a Jira import file: [`jira/jira_backlog_import.csv`](jira/jira_backlog_import.csv) (see [`jira/JIRA_SETUP.md`](jira/JIRA_SETUP.md)).
+The backlog is ordered by sprint and then by priority. Live version: [GitHub Issues](https://github.com/MehrdadShadan/software-engineering-team-project/issues) on the [Scrum board](https://github.com/users/MehrdadShadan/projects/1). The same stories are available as a Jira import file: [`jira/jira_backlog_import.csv`](jira/jira_backlog_import.csv) (see [`jira/JIRA_SETUP.md`](jira/JIRA_SETUP.md)).
 
 **Priority scale:** Highest (must have for the MVP) → High → Medium → Low (nice to have).
 

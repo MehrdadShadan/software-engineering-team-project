@@ -7,7 +7,9 @@ free on their dates and book them; the system calculates the price and prevents 
 Administrators manage the fleet and the rentals.
 
 **Team project - Software Engineering, AHE University Łódź, group D1 (CS, semester 5)**
-Ali Deniz Sen (168629) · Mehrdad Shadan (168755) · Jira project key: `CAR`
+Ali Deniz Sen (168629) · Mehrdad Shadan (168755) · Issue key: `CAR`
+
+**Scrum board:** [GitHub Project - Car Rental System Scrum Board](https://github.com/users/MehrdadShadan/projects/1) · **Backlog:** [GitHub Issues CAR-1 … CAR-32](https://github.com/MehrdadShadan/software-engineering-team-project/issues)
 
 | | |
 |---|---|
@@ -98,7 +100,7 @@ docs/                documentation and UML diagrams
 | Document | Content |
 |---|---|
 | [PROJECT_OVERVIEW](docs/PROJECT_OVERVIEW.md) | Idea, objectives, requirements, technology choice |
-| [AGILE_METHODOLOGY](docs/AGILE_METHODOLOGY.md) | Scrum process, Jira workflow, Definition of Done, **Sprint 0** |
+| [AGILE_METHODOLOGY](docs/AGILE_METHODOLOGY.md) | Scrum process, board workflow, Definition of Done, **Sprint 0** |
 | [PRODUCT_BACKLOG](docs/PRODUCT_BACKLOG.md) | 32 user stories with BDD acceptance criteria and story points |
 | [TEAM_RESPONSIBILITIES](docs/TEAM_RESPONSIBILITIES.md) | Scrum roles and responsibility matrix |
 | [USE_CASE_SPECIFICATIONS](docs/USE_CASE_SPECIFICATIONS.md) | Use case diagram and 3 full specifications |
@@ -108,7 +110,7 @@ docs/                documentation and UML diagrams
 | [DEVOPS](docs/DEVOPS.md) | Git workflow, traceability, CI pipeline |
 | [SPRINT_1_REPORT](docs/SPRINT_1_REPORT.md) | Sprint backlog, progress, review, retrospective |
 | [MIDTERM_DEMO_GUIDE](docs/MIDTERM_DEMO_GUIDE.md) | Presentation plan, script, Q&A |
-| [jira/JIRA_SETUP](docs/jira/JIRA_SETUP.md) | How to create the Jira board and import the backlog |
+| [jira/JIRA_SETUP](docs/jira/JIRA_SETUP.md) | Jira import file and guide (if we move the backlog to Jira later) |
 
 ## Workflow
 
