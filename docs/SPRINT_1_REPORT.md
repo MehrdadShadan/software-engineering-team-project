@@ -47,12 +47,12 @@
 | CAR-15 (5) | Define "overlap" incl. back-to-back rule · SQL query for overlapping `booked` rentals · unit tests · API tests |
 | CAR-21 (5) | HTML layout · login/register · availability search · booking · my rentals/cancel · admin actions |
 | CAR-22 (5) | Test fixtures with in-memory DB · unit tests · API tests · DB tests · Ruff config · GitHub Actions workflow |
-| CAR-23 (8) | Use case diagram · 3 use case specifications · ERD · class diagram · 2 sequence diagrams · Agile docs · backlog · Jira CSV · demo guide |
+| CAR-23 (8) | Use case diagram · 3 use case specifications · ERD · class diagram · 2 sequence diagrams · Agile docs · backlog · Jira-ready CSV · demo guide |
 
 ## 3. Sprint progress / burndown
 
-**What the real data shows.** There is no daily Jira history for this sprint: the Jira board is being
-created from the import file now. The Git history shows that the implementation was committed on
+**What the real data shows.** There is no daily board history for this sprint: the GitHub Projects
+board was created on 7 December 2026. The Git history shows that the implementation was committed on
 **7 December 2026** within a single working session. A day-by-day burndown built from real data would
 therefore be one step from 75 to 0 points, so we do not show a fake daily curve.
 
@@ -76,7 +76,7 @@ xychart-beta
 ```
 *First line = ideal burndown, second line = example of a realistic team's progress.*
 
-From Sprint 2, Jira will produce the real burndown automatically (Reports → Burndown chart).
+From Sprint 2, the GitHub Projects **Insights** chart (burn-up / remaining items over time) will show real progress.
 
 ## 4. Sprint Review
 
@@ -101,8 +101,8 @@ From Sprint 2, Jira will produce the real burndown automatically (Reports → Bu
 | All 22 Sprint 1 stories in code, with tests | **Completed and verified locally** (53/53 tests pass, lint passes) |
 | Feature branches pushed to GitHub | Completed |
 | Pull Requests and CI run on `main` | Depends on GitHub access with the `workflow` permission; see the README for the current status |
-| Jira board with the workflow and imported backlog | **Not completed yet**: the team must do it (guide: `docs/jira/JIRA_SETUP.md`) |
-| Real Jira burndown for Sprint 1 | Not available (no Jira history). See § 3 |
+| Scrum board with the 5-column workflow and the backlog | Completed: GitHub Projects (https://github.com/users/MehrdadShadan/projects/1); Jira wasn't possible without a bank card |
+| Real burndown for Sprint 1 | Not available (no daily board history). See § 3 |
 
 The responsibilities in TEAM_RESPONSIBILITIES.md describe who owns and explains each area.
 
@@ -111,7 +111,7 @@ The responsibilities in TEAM_RESPONSIBILITIES.md describe who owns and explains 
 | What went well | What didn't go well | What we will change (actions) |
 |---|---|---|
 | We chose a simple stack (FastAPI + SQLite), so setup was fast and the demo is reliable. | We started the implementation very late, close to the deadline. | Start each sprint with planning in Jira and commit daily, so the history shows steady progress. |
-| Business rules in a separate module made unit testing easy. | The Jira board was not used during the sprint, so we have no real burndown. | Create the board first and move issues every day (Scrum Master's responsibility). |
+| Business rules in a separate module made unit testing easy. | The Scrum board was not used during the sprint, so we have no real burndown. | Create the board first and move issues every day (Scrum Master's responsibility). |
 | Automated tests caught problems early (e.g. linting, migrations). | Large stories (CAR-13, CAR-23) were too big for one person and one branch. | Split stories bigger than 5 points into smaller ones during planning. |
 | Swagger UI made manual testing and the demo easy. | Pushing the CI workflow needed an extra GitHub permission (`workflow` scope) that we didn't have. | Set up tools and permissions in Sprint 0 and document them. |
 ## 7. Plan for Sprint 2 (proposal)
