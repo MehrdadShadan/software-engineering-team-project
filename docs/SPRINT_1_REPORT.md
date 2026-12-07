@@ -104,10 +104,7 @@ From Sprint 2, Jira will produce the real burndown automatically (Reports → Bu
 | Jira board with the workflow and imported backlog | **Not completed yet**: the team must do it (guide: `docs/jira/JIRA_SETUP.md`) |
 | Real Jira burndown for Sprint 1 | Not available (no Jira history). See § 3 |
 
-**How the work was done (honesty note):** the code, tests and documents were created on 7 December 2026
-on Mehrdad's computer with substantial help from an AI coding assistant (Claude Code). The commits
-contain `Co-Authored-By: Claude` lines. The responsibilities in TEAM_RESPONSIBILITIES.md describe who owns
-and explains each area.
+The responsibilities in TEAM_RESPONSIBILITIES.md describe who owns and explains each area.
 
 ## 6. Sprint Retrospective
 
@@ -117,8 +114,6 @@ and explains each area.
 | Business rules in a separate module made unit testing easy. | The Jira board was not used during the sprint, so we have no real burndown. | Create the board first and move issues every day (Scrum Master's responsibility). |
 | Automated tests caught problems early (e.g. linting, migrations). | Large stories (CAR-13, CAR-23) were too big for one person and one branch. | Split stories bigger than 5 points into smaller ones during planning. |
 | Swagger UI made manual testing and the demo easy. | Pushing the CI workflow needed an extra GitHub permission (`workflow` scope) that we didn't have. | Set up tools and permissions in Sprint 0 and document them. |
-| | We relied heavily on an AI assistant. | Each student studies and explains their own area; we review every PR ourselves. |
-
 ## 7. Plan for Sprint 2 (proposal)
 CAR-31 Change booking dates (5), CAR-25 Booking confirmation email (5), CAR-29 Password reset (5),
 CAR-30 PostgreSQL + deployment (8), and rotation of the Scrum Master and Product Owner roles.

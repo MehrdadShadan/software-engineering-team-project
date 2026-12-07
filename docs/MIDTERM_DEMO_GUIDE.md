@@ -179,7 +179,6 @@ The script is a guide - say it in your own words. Each of you explains **your ow
 | What is your Definition of Done? | Merged by PR, CI green, acceptance criteria met, tests written, migration if the DB changed, visible in Swagger, Jira issue in Done. |
 | How did you estimate? | Fibonacci story points, relative to a small reference story (CAR-5 = 1 point). Booking is the most complex (8). |
 | Why is the Jira history / burndown so short? | Honest answer: we created the board late, so there is no daily history for Sprint 1. Our report says so, and our retrospective action is to use the board daily from Sprint 2. |
-| Did you use AI? | Answer honestly. The commits contain a `Co-Authored-By: Claude` line. Explain what you understand and what you checked yourselves. |
 | Is this microservices? | No. It is one application with layers (routers, schemas, business rules, models). That's appropriate for a small system and a small team. |
 | What would you do next? | Change booking dates, payment, email confirmation, PostgreSQL and deployment (backlog CAR-24 … CAR-32). |
 
