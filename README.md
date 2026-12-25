@@ -7,7 +7,7 @@ free on their dates and book them; the system calculates the price and prevents 
 Administrators manage the fleet and the rentals.
 
 **Team project - Software Engineering, AHE University Łódź, group D1 (CS, semester 5)**
-Ali Deniz Sen (168629) · Mehrdad Shadan (168755) · Issue key: `CAR`
+Group work by two students · Issue key: `CAR`
 
 **Scrum board:** [GitHub Project - Car Rental System Scrum Board](https://github.com/users/MehrdadShadan/projects/1) · **Backlog:** [GitHub Issues CAR-1 … CAR-32](https://github.com/MehrdadShadan/software-engineering-team-project/issues)
 
